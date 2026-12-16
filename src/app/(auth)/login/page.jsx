@@ -2,12 +2,13 @@
 import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useForm } from "react-hook-form";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { toast } from 'react-toastify';
 
-const LoginPage = () => {
+
+const LoginForm = () => {
 
     const { register, handleSubmit, formState: { errors }, } = useForm();
     const [showPassword, setShowPassword] = useState(false);
@@ -139,6 +140,13 @@ const LoginPage = () => {
             </div>
         </div>
     );
+
 };
 
-export default LoginPage;
+export default function LoginPage() {
+
+    <Suspense fallback={<div>Loading login...</div>}>
+        <LoginForm />
+    </Suspense>
+
+};
