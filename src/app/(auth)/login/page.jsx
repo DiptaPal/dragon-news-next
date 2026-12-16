@@ -145,8 +145,10 @@ const LoginForm = () => {
 
 export default function LoginPage() {
 
-    <Suspense fallback={<div>Loading login...</div>}>
-        <LoginForm />
-    </Suspense>
+    return (
+        <Suspense fallback={<div>Loading login...</div>}>
+            <LoginForm />
+        </Suspense>
+    );
 
 };
